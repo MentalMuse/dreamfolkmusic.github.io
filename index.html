@@ -63,6 +63,16 @@ header{border-bottom:1px solid var(--line);background:#111b20}.top{min-height:76
 @media(max-width:790px){.hero-inner,.listen-grid,.story-inner{grid-template-columns:minmax(0,1fr)}.hero-inner{width:min(560px,calc(100% - 38px));padding-block:29px 36px;gap:22px}.cover{order:-1;margin:0;width:100%;max-width:450px;justify-self:center}.hero h1{font-size:clamp(43px,10vw,70px);margin-block:12px 16px}.top{min-height:65px}.listen-grid{gap:22px}.feature{min-height:0}}
 @media(max-width:390px){.brand{font-size:.77rem;gap:7px}.mark{width:17px}.nav{gap:10px}.nav a{font-size:.84rem}.track{gap:7px;padding-inline:3px}.track-service{font-size:.75rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Embedded Dreamfolk listening */
+.feature.player-card{min-width:0;min-height:0;scroll-margin-top:20px}
+.player-card h3{margin:6px 0 11px;font-size:clamp(25px,3.3vw,44px);overflow-wrap:anywhere}
+.player-card .player-help{margin:0 0 13px;color:#e0ded3;font-size:.92rem}
+.player-card iframe{display:block;width:100%;height:176px;border:0;border-radius:6px;background:#131515}
+.player-card .suno-fallback{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--amber);font-size:.94rem;margin-top:5px}
+.track[aria-current="true"]{background:#263b3b;color:var(--cream);box-shadow:inset 3px 0 var(--amber);padding-left:9px}
+.track[aria-current="true"] .track-service{border-color:#a17d5d;color:var(--amber)}
+@media(max-width:790px){.player-card iframe{height:168px}}
 </style>
 <script type="text/plain" id="font-license">Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
 
@@ -173,9 +183,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <figure class="cover"><picture><source media="(max-width:580px)" srcset="assets/robot-duo-small.jpg"><img src="assets/robot-duo.jpg" width="1254" height="1254" alt="Dreamfolk’s two vintage robots, one teal and one brass, under a golden moon among orange poppies." fetchpriority="high"></picture></figure>
 </div></section>
 <section class="listen" id="music" aria-labelledby="music-title"><div class="shell">
-  <div class="section-title"><p class="kicker">The recordings</p><h2 id="music-title">Listen to Dreamfolk</h2><p>Six tracks, from fingerpicked guitar to more electronic sounds. Listen on Suno.</p></div>
+  <div class="section-title"><p class="kicker">The recordings</p><h2 id="music-title">Listen to Dreamfolk</h2><p>Six tracks, from fingerpicked guitar to more electronic sounds. Listen right here.</p></div>
   <div class="listen-grid">
-    <article class="feature"><p class="tag">Start here</p><h3>By Myself</h3><p>2:48 <span aria-hidden="true">·</span> Dreamfolk</p><a class="button" href="https://suno.com/song/93a7e397-2d0f-4101-ba18-51e7d4025259">Listen to By Myself on Suno</a></article>
+    <article class="feature player-card" id="music-player" aria-labelledby="selected-song">
+      <p class="tag">Listen here</p>
+      <h3 id="selected-song" aria-live="polite">By Myself</h3>
+      <p class="player-help" id="player-help">Press play below to listen on this page.</p>
+      <iframe id="suno-player" src="https://suno.com/embed/93a7e397-2d0f-4101-ba18-51e7d4025259" title="Listen to By Myself on Suno" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay 'none'"></iframe>
+      <a id="suno-fallback" class="suno-fallback" href="https://suno.com/song/93a7e397-2d0f-4101-ba18-51e7d4025259">Open on Suno</a>
+    </article>
     <ol class="tracks" role="list" aria-label="Dreamfolk tracklist">
       <li><a class="track" href="https://suno.com/song/93a7e397-2d0f-4101-ba18-51e7d4025259"><span class="track-no" aria-hidden="true">01</span><span class="track-name">By Myself</span><span class="track-duration">2:48</span><span class="track-service">Suno</span></a></li>
       <li><a class="track" href="https://suno.com/song/9cc6f6bb-675c-44fd-aec7-490b0856fdec"><span class="track-no" aria-hidden="true">02</span><span class="track-name">I’m Right Here</span><span class="track-duration">3:02</span><span class="track-service">Suno</span></a></li>
@@ -198,5 +214,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <p class="copyright">Dreamfolk · Human-written. AI-produced.</p>
 </div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c38ff164581548568fb7376ce6fb9271"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(() => {
+  const list = document.querySelector('.tracks');
+  const links = Array.from(list?.querySelectorAll('a.track') || []);
+  const frame = document.getElementById('suno-player');
+  const shownName = document.getElementById('selected-song');
+  const help = document.getElementById('player-help');
+  const direct = document.getElementById('suno-fallback');
+  const card = document.getElementById('music-player');
+  if (!links.length || !frame || !shownName || !direct || !help || !card) return;
+  function select(link) {
+    const url = new URL(link.href);
+    const match = url.origin === 'https://suno.com' && url.pathname.match(/^\/song\/([a-f0-9-]{36})$/);
+    const title = link.querySelector('.track-name')?.textContent.trim();
+    if (!match || !title) return false;
+    const embed = 'https://suno.com/embed/' + match[1];
+    if (frame.src !== embed) frame.src = embed;
+    shownName.textContent = title;
+    frame.title = 'Listen to ' + title + ' on Suno';
+    direct.href = url.href;
+    for (const row of links) {
+      if (row === link) row.setAttribute('aria-current', 'true');
+      else row.removeAttribute('aria-current');
+      row.querySelector('.track-service').textContent = row === link ? 'Selected' : 'Select';
+    }
+    return true;
+  }
+  if (!select(links[0])) return;
+  help.textContent = 'Choose a track, then press play.';
+  list.addEventListener('click', event => {
+    const link = event.target.closest('a.track');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!select(link)) return;
+    event.preventDefault();
+    if (card.getBoundingClientRect().bottom < 120) card.scrollIntoView({block: 'start'});
+  });
+})();
+</script>
 </body>
 </html>
