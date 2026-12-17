@@ -50,6 +50,24 @@
   ]
 }
 </script>
+<style>
+/* Listening shelf */
+.listening-section{padding:clamp(26px,4vw,56px) 5%;border-bottom:1px solid #b46b2c66}
+.listening-section .ruled-heading{margin-bottom:clamp(18px,2.8vw,32px)}
+.record-shelf{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(22px,4vw,56px);align-items:start}
+.record-feature{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;text-align:center;border:1px solid #a7643e73;background:#faedd480;padding:clamp(15px,2vw,27px);border-radius:4px}
+.record-feature .record-art{width:100%;max-width:365px;margin:0 auto}.record-feature-copy{padding:8px 0 4px}
+.record-feature-copy .eyebrow{color:#765132;font-size:11px;line-height:1.45}
+.record-feature h3,.record-list h3{font:400 clamp(30px,3.5vw,48px)/1.05 Fell,Georgia,serif;color:var(--ink)}.record-feature h3{margin-top:6px}.record-feature .track-play{margin:13px 0 0;min-height:44px;padding:10px 14px;font-size:13px;letter-spacing:.075em}
+.record-list{min-width:0}.record-list-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.record-list-heading h3{font-size:clamp(25px,3vw,36px)}
+.record-list-heading>span,.track-time,.track-index,.record-platforms{font:500 12px/1.4 Oswald,'Arial Narrow',Arial,sans-serif;color:#765132;letter-spacing:.06em}.record-list-heading>span{text-transform:uppercase;white-space:nowrap}
+.track-list{margin:0;padding:0;list-style:none;border-top:1px solid #a7643e73}.track-list li{border-bottom:1px solid #a7643e73}.track-link{display:grid;grid-template-columns:2ch minmax(0,1fr) 4ch auto;align-items:center;gap:clamp(8px,1vw,15px);padding:7px 6px;min-height:44px}
+.track-link:hover{background:#f9e7c5;color:#16483f}.track-link:hover .track-title{text-decoration:underline;text-underline-offset:3px}.track-link:focus-visible{position:relative;z-index:1;outline-offset:0}.track-title{font-size:clamp(17px,1.75vw,23px);line-height:1.2;overflow-wrap:anywhere}.track-time{text-align:right;font-variant-numeric:tabular-nums}.track-arrow{font:650 16px/1 system-ui,sans-serif;color:#24574a}
+.record-platforms{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px}.record-platforms a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#204e43;text-decoration:underline;text-underline-offset:3px}
+.liner-band{padding:22px 5% 26px;border-bottom:1px solid #b46b2c66}.liner-band .band-intro{border:0;padding:0;min-height:0}.liner-band .band-copy{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;width:100%;max-width:none}.liner-band .band-copy .button{margin:0;min-height:44px}.liner-band .flower-art{display:none}
+@media(max-width:760px){.record-shelf{grid-template-columns:minmax(0,1fr);gap:24px}.record-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px}.record-feature-copy{padding:3px}.record-feature h3{font-size:clamp(23px,5vw,36px)}.record-feature .track-play{letter-spacing:.035em;font-size:12px;padding:9px 11px}.track-link{gap:9px}.record-platforms{gap:0 14px}}
+@media(max-width:350px){.record-feature{grid-template-columns:1fr}.record-feature .record-art{max-width:210px}.record-platforms{gap:0 10px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,20 +84,33 @@
 <p class="genres">Indie folk <span aria-hidden="true">✦</span> Dream pop <span aria-hidden="true">✦</span> Electronica</p>
 <span class="ornament" aria-hidden="true">✦</span>
 <p class="hero-tagline">Human stories. Electronic dreams.</p>
-<a class="button listen-button" href="#music"><span aria-hidden="true">▶</span> Explore the music</a>
+<a class="button listen-button" href="#music"><span aria-hidden="true">▶</span> Hear the songs</a>
 <p class="hero-note">Human-written. AI-produced.</p>
 </div>
 </section>
 <div class="parchment">
-<section class="feature-row" aria-label="Music and the band">
-<div class="release" id="music">
-<h2 class="ruled-heading">The first chapter</h2>
-<div class="release-content"><span class="art-crop record-art" style="aspect-ratio:338/232"><picture><source media="(max-width:600px)" srcset="assets/vintage-layout-small.jpg"><img src="assets/vintage-layout.jpg" alt="Illustrated Dreamfolk sleeve and vinyl record: golden moon, teal mountains and orange flowers. Decorative artwork, not an announced release cover." width="1199" height="1312" loading="lazy" style="width:354.733728%;left:-17.751479%;top:-306.034483%"></picture></span>
-<div class="release-copy"><h3>Something is stirring.</h3><p class="release-status">Debut single coming soon</p><p class="release-note">No release date announced. Follow the journey from the beginning.</p>
-<div class="music-links"><a href="https://soundcloud.com/dreamfolkmusic" aria-label="Explore Dreamfolk on SoundCloud"><span class="music-symbol" aria-hidden="true">☁</span><span>SoundCloud</span></a><a href="https://www.youtube.com/@dreamfolkmusic-yt" aria-label="Watch and follow Dreamfolk on YouTube"><span class="music-symbol" aria-hidden="true">▶</span><span>YouTube</span></a></div>
-</div></div></div>
-<div class="band-intro" id="about"><h2 class="ruled-heading">The band</h2><div class="band-copy"><p>Original human songwriting, brought to life through AI production.</p><a class="button outline-button" href="#story">Meet Dreamfolk <span aria-hidden="true">→</span></a></div><span class="art-crop flower-art" style="aspect-ratio:130/270"><picture><source media="(max-width:600px)" srcset="assets/vintage-layout-small.jpg"><img src="assets/vintage-layout.jpg" alt="" width="1199" height="1312" loading="lazy" style="width:922.307692%;left:-809.230769%;top:-253.333333%"></picture></span></div>
+<section class="listening-section" id="music" aria-labelledby="music-title">
+  <h2 class="ruled-heading" id="music-title">Listen to Dreamfolk</h2>
+  <div class="record-shelf">
+    <div class="record-feature">
+      <span class="art-crop record-art" style="aspect-ratio:338/232"><picture><source media="(max-width:600px)" srcset="assets/vintage-layout-small.jpg"><img src="assets/vintage-layout.jpg" alt="" width="1199" height="1312" loading="lazy" style="width:354.733728%;left:-17.751479%;top:-306.034483%"></picture></span>
+      <div class="record-feature-copy"><p class="eyebrow">Start here · Latest on Suno</p><h3>By Myself</h3><a class="button listen-button track-play" href="https://suno.com/song/93a7e397-2d0f-4101-ba18-51e7d4025259"><span aria-hidden="true">▶</span> Listen on Suno</a></div>
+    </div>
+    <div class="record-list">
+      <div class="record-list-heading"><h3>On Suno</h3><span>06 tracks</span></div>
+      <ol class="track-list" role="list">
+    <li><a class="track-link" href="https://suno.com/song/93a7e397-2d0f-4101-ba18-51e7d4025259" aria-label="Listen to By Myself on Suno"><span class="track-index" aria-hidden="true">01</span><span class="track-title">By Myself</span><span class="track-time" aria-hidden="true">2:48</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a class="track-link" href="https://suno.com/song/9cc6f6bb-675c-44fd-aec7-490b0856fdec" aria-label="Listen to I'm Right Here on Suno"><span class="track-index" aria-hidden="true">02</span><span class="track-title">I'm Right Here</span><span class="track-time" aria-hidden="true">3:02</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a class="track-link" href="https://suno.com/song/6fed612e-272b-4ca8-80c1-d715a590c8f6" aria-label="Listen to Venus (FPD Cover) on Suno"><span class="track-index" aria-hidden="true">03</span><span class="track-title">Venus (FPD Cover)</span><span class="track-time" aria-hidden="true">3:39</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a class="track-link" href="https://suno.com/song/a05a6928-7525-4117-8669-3c2b80f59ba1" aria-label="Listen to Dawn (Pabulum Cover) on Suno"><span class="track-index" aria-hidden="true">04</span><span class="track-title">Dawn (Pabulum Cover)</span><span class="track-time" aria-hidden="true">4:20</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a class="track-link" href="https://suno.com/song/207928fc-62f0-4a17-b76c-bea74ba2f436" aria-label="Listen to Paper Wings on Suno"><span class="track-index" aria-hidden="true">05</span><span class="track-title">Paper Wings</span><span class="track-time" aria-hidden="true">3:13</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a class="track-link" href="https://suno.com/song/7d914b2f-b825-4ee3-8f57-2d471ab0a3bc" aria-label="Listen to Alice on Suno"><span class="track-index" aria-hidden="true">06</span><span class="track-title">Alice</span><span class="track-time" aria-hidden="true">3:42</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
+      </ol>
+      <div class="record-platforms"><a href="https://suno.com/@dreamfolkmusic">Follow on Suno <span aria-hidden="true">↗</span></a><a href="https://soundcloud.com/dreamfolkmusic">SoundCloud <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/@dreamfolkmusic-yt">YouTube <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </div>
 </section>
+<section class="liner-band" aria-label="About the band"><div class="band-intro" id="about"><h2 class="ruled-heading">The band</h2><div class="band-copy"><p>Original human songwriting, brought to life through AI production.</p><a class="button outline-button" href="#story">Meet Dreamfolk <span aria-hidden="true">→</span></a></div><span class="art-crop flower-art" style="aspect-ratio:130/270"><picture><source media="(max-width:600px)" srcset="assets/vintage-layout-small.jpg"><img src="assets/vintage-layout.jpg" alt="" width="1199" height="1312" loading="lazy" style="width:922.307692%;left:-809.230769%;top:-253.333333%"></picture></span></div></section>
 <nav class="illustrated-nav" aria-label="Explore Dreamfolk"><a class="illustrated-panel" href="#music"><span class="art-crop panel-art-desktop " style="aspect-ratio:380/142"><picture><source media="(max-width:600px)" srcset="assets/vintage-layout-small.jpg"><img src="assets/vintage-layout.jpg" alt="" width="1199" height="1312" loading="lazy" style="width:315.526316%;left:-5.263158%;top:-692.253521%"></picture></span><span class="art-crop panel-art-mobile" style="aspect-ratio:180/120"><picture><source media="(max-width:600px)" srcset="assets/vintage-layout-small.jpg"><img src="assets/vintage-layout.jpg" alt="" width="1199" height="1312" loading="lazy" style="width:666.111111%;left:-11.111111%;top:-829.166667%"></picture></span><span class="panel-copy"><strong>Music</strong><small>Listen &amp; explore <span aria-hidden="true">→</span></small></span></a>
 <a class="illustrated-panel" href="#story"><span class="art-crop panel-art-desktop " style="aspect-ratio:370/142"><picture><source media="(max-width:600px)" srcset="assets/vintage-layout-small.jpg"><img src="assets/vintage-layout.jpg" alt="" width="1199" height="1312" loading="lazy" style="width:324.054054%;left:-112.162162%;top:-692.253521%"></picture></span><span class="art-crop panel-art-mobile" style="aspect-ratio:180/120"><picture><source media="(max-width:600px)" srcset="assets/vintage-layout-small.jpg"><img src="assets/vintage-layout.jpg" alt="" width="1199" height="1312" loading="lazy" style="width:666.111111%;left:-230.555556%;top:-829.166667%"></picture></span><span class="panel-copy"><strong>Our story</strong><small>How Dreamfolk came to be <span aria-hidden="true">→</span></small></span></a>
 <a class="illustrated-panel" href="#contact"><span class="art-crop panel-art-desktop " style="aspect-ratio:378/142"><picture><source media="(max-width:600px)" srcset="assets/vintage-layout-small.jpg"><img src="assets/vintage-layout.jpg" alt="" width="1199" height="1312" loading="lazy" style="width:317.195767%;left:-211.640212%;top:-692.253521%"></picture></span><span class="art-crop panel-art-mobile" style="aspect-ratio:180/120"><picture><source media="(max-width:600px)" srcset="assets/vintage-layout-small.jpg"><img src="assets/vintage-layout.jpg" alt="" width="1199" height="1312" loading="lazy" style="width:666.111111%;left:-475.000000%;top:-829.166667%"></picture></span><span class="panel-copy"><strong>Get in touch</strong><small>Contact &amp; collaborate <span aria-hidden="true">→</span></small></span></a>
@@ -90,7 +121,7 @@
 <div class="members"><article><p class="eyebrow">The guitarist / Male robot</p><h3>A quiet kind of electricity.</h3><p>Acoustic guitar, instruments and backing vocals. Weathered ivory, muted teal and a thoughtful, quietly playful spirit.</p></article><article><p class="eyebrow">The vocalist / Female robot</p><h3>A spark in the circuitry.</h3><p>Lead vocals and multiple instruments. Warm ivory, copper and brass, with a spirited imagination and a vintage soul.</p></article></div>
 <p class="liner-note">Human-written. AI-produced. Robot characters and imagery are fictional.</p>
 </section>
-<section class="contact-section" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">Contact &amp; collaborate</p><h2 id="contact-title">A little human connection.</h2><a class="contact-email" href="mailto:hello@dreamfolkmusic.com">hello@dreamfolkmusic.com</a></div><div id="follow"><h3>Stay in the orbit.</h3><p>Follow for music, imagery and the first release announcement.</p><div class="socials"><a href="https://instagram.com/dreamfolkmusic"><span>Instagram</span><small>@dreamfolkmusic</small></a>
+<section class="contact-section" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">Contact &amp; collaborate</p><h2 id="contact-title">A little human connection.</h2><a class="contact-email" href="mailto:hello@dreamfolkmusic.com">hello@dreamfolkmusic.com</a></div><div id="follow"><h3>Stay in the orbit.</h3><p>Follow for new songs and more from the Dreamfolk world.</p><div class="socials"><a href="https://instagram.com/dreamfolkmusic"><span>Instagram</span><small>@dreamfolkmusic</small></a>
 <a href="https://www.tiktok.com/@dreamfolkmusic"><span>TikTok</span><small>@dreamfolkmusic</small></a>
 <a href="https://youtube.com/@dreamfolkmusic-yt"><span>YouTube</span><small>@dreamfolkmusic-yt</small></a>
 <a href="https://x.com/dreamfolkmusic"><span>X</span><small>@dreamfolkmusic</small></a>
