@@ -117,7 +117,8 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .track-row:hover,.track-row:focus-visible{background:#304743;color:var(--cream)}
 .track-row[aria-current="true"]{background:#2e4641;color:var(--cream)}
 .track-row[aria-current="true"] .track-number,.track-row[aria-current="true"] .track-symbol{color:var(--amber)}
-.track-row .track-title{padding:0}
+.track-row .track-title{display:block;padding:0}
+.track-credit{display:block;color:#d8dbd2;font-size:.72rem;font-weight:500;line-height:1.25;margin-top:.15rem}
 .track-state{color:var(--amber);font-size:.78rem;font-weight:650}
 .track-symbol{font-size:1rem;text-align:center;color:var(--soft)}
 .track-duration{text-align:right;color:#d8dbd2;white-space:nowrap}
@@ -243,7 +244,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <article class="feature player-card" id="music-player" aria-labelledby="release-title" data-state="idle">
     <div class="release-top">
       <img class="release-cover" src="assets/robot-duo-small.jpg" alt="" width="88" height="88" loading="lazy" decoding="async">
-      <div><p class="tag" id="release-kicker">Start here</p><h3 id="release-title">Paper Wings</h3><p id="release-status" role="status" aria-live="polite">From the Dreamfolk collection</p></div>
+      <div><p class="tag" id="release-kicker">Start here</p><h3 id="release-title">Paper Wings</h3><p id="release-status" role="status" aria-live="polite">Track 1 of 6 · 3:12</p></div>
       <a class="button feature-play" data-track="0" href="https://soundcloud.com/dreamfolkmusic/paper-wings-3"><span aria-hidden="true">▶</span>&nbsp; Play</a>
     </div>
     <div class="player-session" id="player-session" hidden>
@@ -255,8 +256,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <li><a class="track-row" href="https://soundcloud.com/dreamfolkmusic/by-myself-2" data-track="1"><span class="track-number" aria-hidden="true">02</span><span class="track-title">By Myself</span><span class="track-state" aria-hidden="true"></span><span class="track-duration">2:48</span><span class="track-symbol" aria-hidden="true">▶</span></a></li>
       <li><a class="track-row" href="https://soundcloud.com/dreamfolkmusic/im-right-here-1" data-track="2"><span class="track-number" aria-hidden="true">03</span><span class="track-title">I'm Right Here</span><span class="track-state" aria-hidden="true"></span><span class="track-duration">3:02</span><span class="track-symbol" aria-hidden="true">▶</span></a></li>
       <li><a class="track-row" href="https://soundcloud.com/dreamfolkmusic/alice-4" data-track="3"><span class="track-number" aria-hidden="true">04</span><span class="track-title">Alice</span><span class="track-state" aria-hidden="true"></span><span class="track-duration">3:42</span><span class="track-symbol" aria-hidden="true">▶</span></a></li>
-      <li><a class="track-row" href="https://soundcloud.com/dreamfolkmusic/dawn-pabulum-cover-5" data-track="4"><span class="track-number" aria-hidden="true">05</span><span class="track-title">Dawn (Pabulum Cover)</span><span class="track-state" aria-hidden="true"></span><span class="track-duration">4:20</span><span class="track-symbol" aria-hidden="true">▶</span></a></li>
-      <li><a class="track-row" href="https://soundcloud.com/dreamfolkmusic/venus-fpd-cover-6" data-track="5"><span class="track-number" aria-hidden="true">06</span><span class="track-title">Venus (FPD Cover)</span><span class="track-state" aria-hidden="true"></span><span class="track-duration">3:39</span><span class="track-symbol" aria-hidden="true">▶</span></a></li>
+      <li><a class="track-row" href="https://soundcloud.com/dreamfolkmusic/dawn-pabulum-cover-5" data-track="4"><span class="track-number" aria-hidden="true">05</span><span><span class="track-title">Dawn</span><span class="track-credit">Revisit · Pabulum</span></span><span class="track-state" aria-hidden="true"></span><span class="track-duration">4:20</span><span class="track-symbol" aria-hidden="true">▶</span></a></li>
+      <li><a class="track-row" href="https://soundcloud.com/dreamfolkmusic/venus-fpd-cover-6" data-track="5"><span class="track-number" aria-hidden="true">06</span><span><span class="track-title">Venus</span><span class="track-credit">Revisit · FPD</span></span><span class="track-state" aria-hidden="true"></span><span class="track-duration">3:39</span><span class="track-symbol" aria-hidden="true">▶</span></a></li>
     </ol>
   </article>
   <nav class="platforms" aria-label="Dreamfolk music profiles"><a class="text-action" href="https://soundcloud.com/dreamfolkmusic/sets/analog-hearts">SoundCloud playlist ↗</a><a class="text-action" href="https://www.youtube.com/@dreamfolkmusic-yt">Listen on YouTube ↗</a><a class="text-action" href="https://suno.com/@dreamfolkmusic">Find us on Suno ↗</a></nav>
@@ -311,11 +312,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    if(current)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");
    a.querySelector(".track-state").textContent=current?{loading:"Loading",ready:"Selected",playing:"Playing",paused:"Paused",error:""}[state]:"";
    a.querySelector(".track-symbol").textContent=current&&state==="playing"?"Ⅱ":"▶";
-   a.setAttribute("aria-label",(current&&state==="playing"?"Pause ":"Play ")+label+(current?" ("+labels[state]+")":""));
+   const credit=a.querySelector(".track-credit")?.textContent;
+   a.setAttribute("aria-label",(current&&state==="playing"?"Pause ":"Play ")+label+(credit?", "+credit:"")+(current?" ("+labels[state]+")":""));
   });
   const label=rows[index].querySelector(".track-title").textContent;
   kicker.textContent=state==="playing"?"Now playing":"Selected track";
-  title.textContent=label;status.textContent=labels[state]+": "+label;
+  const duration=rows[index].querySelector(".track-duration").textContent;
+  const details="Track "+(index+1)+" of "+rows.length+" · "+duration;
+  title.textContent=label;
+  status.textContent=(state==="loading"||state==="error"?labels[state]+" · ":"")+details;
   feature.hidden=true;fallback.hidden=state!=="error";
  };
  function launch(index,control){
@@ -338,10 +343,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    on("READY",()=>widget.getCurrentSound(sound=>{
     if(request!==id)return;
     if(!sound?.title){fail();return;}
-    clearTimeout(timer);f.removeAttribute("tabindex");paint(index,playing?"playing":"ready");
+    clearTimeout(timer);f.removeAttribute("tabindex");
     if(Number.isFinite(sound.duration)&&sound.duration>0){
      const seconds=Math.floor(sound.duration/1000);row.querySelector(".track-duration").textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
     }
+    paint(index,playing?"playing":"ready");
    }));
    on("PLAY",()=>{playing=true;paint(index,"playing");});
    const paused=()=>{playing=false;if(card.dataset.state!=="loading")paint(index,"paused");};
