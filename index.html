@@ -131,6 +131,28 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .story-copy.production-note{font-size:inherit;border-left:2px solid var(--amber);padding-left:.85rem}
 .copyright a{color:var(--amber);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:420px){.track-row{grid-template-columns:1.1rem minmax(0,1fr) auto 2rem 1rem;gap:.35rem}.track-state{font-size:.69rem}.story-copy.production-note{font-size:1rem}}
+
+.wf{border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 12% 30%,#33261f66,transparent 68%),var(--deep)}
+.wf-inner{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:clamp(22px,5vw,68px);padding-block:clamp(38px,6vw,78px)}
+.wf-title{font-size:clamp(3rem,5.6vw,5.25rem);line-height:1;letter-spacing:-.065em;margin:.18em 0 .23em;font-weight:670}
+.wf-desc{max-width:32ch;color:#dadad1;font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.53;text-wrap:pretty}
+.wf-links{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.3rem;margin-top:1.2rem}
+.wf-link{color:var(--amber);display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:600;gap:.45em}
+.wf-link:hover{text-decoration:underline;text-underline-offset:5px}
+.wf-frame{display:block;position:relative;aspect-ratio:16/9;width:100%;background:#101519;box-shadow:0 15px 34px #03050645;border-radius:8px}
+.wf-frame img,.wf-frame iframe,.wf-poster{width:100%;height:100%;border-radius:inherit;border:0;display:block}
+.wf-poster{position:relative;box-shadow:0 0 0 1px #ffefdd45}
+.wf-play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:clamp(48px,11%,75px);aspect-ratio:1;display:grid;place-items:center;border-radius:100%;background:#10191de6;color:var(--cream);border:1.5px solid #ffefdddb;box-shadow:0 3px 14px #0006}
+.wf-play svg{width:38%;margin-left:5%}
+.wf-poster:is(:hover,:focus-visible) .wf-play{background:var(--amber);color:var(--ink)}
+.wf-sheet{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;margin:auto;max-width:940px;padding-block:clamp(42px,6vw,82px)}
+.wf-lines{font-size:clamp(1.1rem,1.8vw,1.43rem);line-height:1.55;letter-spacing:-.015em}
+.wf-lines p+p{margin-top:1.5em}
+.wf-lines .refrain{color:var(--amber)}
+.wf-credits{color:var(--soft);margin-block:16px 8px}
+.wf-back{margin-top:2rem}
+@media(max-width:790px){.wf-inner,.wf-sheet{grid-template-columns:1fr;width:min(560px,calc(100% - 38px));gap:24px}.wf-links{margin-top:14px}.wf-title{font-size:clamp(3rem,11vw,4rem)}.wf-desc{max-width:38ch}.wf-credits{margin-top:10px}.wf-sheet{gap:20px}.hero-actions{gap:10px}.hero-actions a{padding-inline:12px}}
+@media(max-width:390px){.hero-actions a{font-size:.875rem;padding-inline:10px}.wf-links{gap:5px 13px}.wf-links a{font-size:.89rem}}
 </style>
 <script type="text/plain" id="font-license">Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
 
@@ -235,10 +257,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <p class="kicker">Folktronica</p>
     <h1 id="hero-title">Analog hearts.<span>Digital souls.</span></h1>
     <p>Original songs and revisits from earlier music projects, brought to life with AI production. An acoustic sound with a little electricity in it.</p>
-    <div class="hero-actions"><a class="button" href="#music">Hear the songs</a><a class="text-action" href="#story">Meet the duo</a></div>
+    <div class="hero-actions"><a class="button" href="#video">Watch Wildfire</a><a class="text-action" href="#music">Hear the songs</a></div>
   </div>
   <figure class="cover"><picture><source media="(max-width:580px)" srcset="assets/robot-duo-small.jpg"><img src="assets/robot-duo.jpg" width="1254" height="1254" alt="Dreamfolk’s two vintage robots, one teal and one brass, under a golden moon among orange poppies." fetchpriority="high"></picture></figure>
 </div></section>
+<section class="wf" id="video" aria-labelledby="video-title"><div class="shell wf-inner">
+<div class="wf-frame"><a class="wf-poster" href="https://youtu.be/6cSZYjtZ1mA" target="_blank" rel="noopener" aria-label="Play Wildfire by Dreamfolk on YouTube"><img src="assets/wildfire.jpg" width="1920" height="1080" alt="Two vintage robots on a lantern-lit dance floor"><span class="wf-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 2v20l16-10z"/></svg></span></a></div>
+<div><p class="kicker">Official music video</p><h2 class="wf-title" id="video-title">Wildfire</h2>
+<p class="wf-desc">Sometimes all it takes is one person brave enough to look a little foolish.</p>
+<div class="wf-links"><a class="button" href="wildfire/">Song &amp; lyrics →</a><a class="wf-link" href="https://youtu.be/6cSZYjtZ1mA" target="_blank" rel="noopener">YouTube <span aria-hidden="true">↗</span></a></div></div></div></section>
 <section class="listen" id="music" aria-labelledby="music-title"><div class="shell">
   <div class="section-title"><p class="kicker">The recordings</p><h2 id="music-title">Listen to Dreamfolk</h2><p>Six tracks, from fingerpicked guitar to more electronic sounds.</p></div>
   <article class="feature player-card" id="music-player" aria-labelledby="release-title" data-state="idle">
@@ -323,7 +350,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   status.textContent=(state==="loading"||state==="error"?labels[state]+" · ":"")+details;
   feature.hidden=true;fallback.hidden=state!=="error";
  };
+ document.addEventListener("dreamfolk:video",()=>{
+  if(card.dataset.state==="loading"){
+   request++;
+   reset();
+   session.hidden=true;
+   paint(active,"paused");
+   active=-1;
+  }else widget?.pause();
+ });
  function launch(index,control){
+  document.dispatchEvent(new Event("dreamfolk:audio"));
   const row=rows[index],name=row.querySelector(".track-title").textContent;
   if(active===index){
    if(widget&&["ready","playing","paused"].includes(card.dataset.state)){widget.toggle();return;}
@@ -349,7 +386,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     paint(index,playing?"playing":"ready");
    }));
-   on("PLAY",()=>{playing=true;paint(index,"playing");});
+   on("PLAY",()=>{document.dispatchEvent(new Event("dreamfolk:audio"));playing=true;paint(index,"playing");});
    const paused=()=>{playing=false;if(card.dataset.state!=="loading")paint(index,"paused");};
    on("PAUSE",paused);on("FINISH",paused);on("ERROR",fail);
   }).catch(fail);
@@ -362,5 +399,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  });
 })();
 </script>
-</body>
+<script>
+(() => {
+ const poster=document.querySelector(".wf-poster");
+ if(!/^https?:$/.test(location.protocol))return;
+ document.addEventListener("dreamfolk:audio",()=>{
+  if(!poster.isConnected)document.querySelector(".wf-frame").replaceChildren(poster);
+ });
+ poster.addEventListener("click",e=>{
+  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  document.dispatchEvent(new Event("dreamfolk:video"));
+  const player=document.createElement("iframe");
+  player.title="Dreamfolk – Wildfire (Official Music Video)";
+  player.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";
+  player.referrerPolicy="strict-origin-when-cross-origin";
+  player.src="https://www.youtube-nocookie.com/embed/6cSZYjtZ1mA?autoplay=1&rel=0";
+  poster.replaceWith(player);
+  player.focus();
+ });
+})();
+</script></body>
 </html>
